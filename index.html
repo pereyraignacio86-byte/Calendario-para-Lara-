@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendario de Adviento para Lara 👑</title>
+    <title>Calendario de Adviento para Lara 👑💖</title>
     <style>
         :root {
             --primary: #c9184a;
@@ -22,18 +22,19 @@
         }
 
         body {
-            background: linear-gradient(135deg, #0b132b, #1c2541, #3a506b);
+            background-color: var(--bg-color);
             color: var(--text-color);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             padding: 20px;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* Nieve cayendo */
+        /* Nieve y corazones cayendo */
         .snowflake {
             position: absolute;
             top: -10px;
@@ -46,349 +47,413 @@
 
         @keyframes fall {
             0% { transform: translateY(-10px) translateX(0); }
-            50% { transform: translateY(50vh) translateX(20px); }
-            100% { transform: translateY(105vh) translateX(-20px); }
+            100% { transform: translateY(105vh) translateX(20px); }
+        }
+
+        /* Pantalla de Bienvenida (Portada) */
+        #welcome-screen {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(28, 37, 65, 0.9);
+            border: 3px solid var(--secondary);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 20;
+            animation: popUp 0.5s ease;
+        }
+
+        #welcome-screen h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            text-shadow: 0 2px 10px rgba(255, 117, 143, 0.4);
+            margin-bottom: 20px;
+        }
+
+        #welcome-screen p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #e2e8f0;
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(201, 24, 74, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 117, 143, 0.8);
+        }
+
+        /* Contenedor principal del calendario (oculto al inicio) */
+        #main-calendar {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
         }
 
         header {
             text-align: center;
-            margin-bottom: 25px;
-            z-index: 10;
+            margin-bottom: 30px;
         }
 
-        h1 {
+        header h2 {
             font-size: 2.2rem;
-            color: var(--gold);
-            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.4);
-            margin-bottom: 8px;
+            color: var(--secondary);
+            text-shadow: 0 2px 10px rgba(255, 117, 143, 0.4);
+            margin-bottom: 10px;
         }
 
-        p.subtitle {
+        header p.subtitle {
             font-size: 1.1rem;
-            color: #ffccd5;
-            max-width: 600px;
-            line-height: 1.4;
+            color: #b8c1ec;
         }
 
-        .controls {
-            margin-bottom: 20px;
-            z-index: 10;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .preview-btn {
-            background-color: #43aa8b;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            transition: background 0.2s;
-        }
-
-        .preview-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Cuadrícula del Calendario */
         .calendar-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
             gap: 15px;
-            max-width: 600px;
             width: 100%;
-            z-index: 10;
             margin-bottom: 40px;
         }
 
-        @media (max-width: 500px) {
-            .calendar-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 12px;
-            }
-            h1 { font-size: 1.8rem; }
-        }
-
-        .card {
-            background: var(--card-bg);
+        .day-card {
+            background-color: var(--card-bg);
             border: 2px solid var(--secondary);
             border-radius: 15px;
             aspect-ratio: 1;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             position: relative;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
-            transition: transform 0.2s, background 0.3s, border-color 0.3s;
-            user-select: none;
         }
 
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--gold);
+        .day-card:hover:not(.locked) {
+            transform: scale(1.08);
+            background-color: #3a506b;
+            box-shadow: 0 6px 15px rgba(255, 117, 143, 0.5);
         }
 
-        .card.opened {
-            background: #2b2d42;
-            border-color: #8d99ae;
-            opacity: 0.85;
+        .day-card.opened {
+            background-color: #2b3a67;
+            border-color: #4bb543;
         }
 
-        .card.locked {
-            opacity: 0.6;
+        .day-card.locked {
+            opacity: 0.5;
             cursor: not-allowed;
             border-color: #555;
         }
 
-        .card-number {
-            font-size: 1.8rem;
+        .day-number {
+            font-size: 1.5rem;
             font-weight: bold;
-            color: var(--gold);
+            color: var(--text-color);
         }
 
-        .card-icon {
-            font-size: 1.5rem;
+        .day-status {
+            font-size: 0.75rem;
             margin-top: 5px;
+            color: var(--secondary);
         }
 
         /* Modal / Ventana Emergente */
         .modal {
+            display: none;
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            display: flex;
+            background: rgba(0, 0, 0, 0.85);
             justify-content: center;
             align-items: center;
             z-index: 100;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
             padding: 20px;
         }
 
-        .modal.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
         .modal-content {
-            background: linear-gradient(145deg, #1c2541, #0b132b);
-            border: 3px solid var(--gold);
+            background-color: var(--card-bg);
+            border: 3px solid var(--secondary);
+            padding: 25px;
             border-radius: 20px;
-            padding: 30px;
-            max-width: 400px;
+            max-width: 550px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
             position: relative;
-            transform: scale(0.8);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: popUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
-        .modal.active .modal-content {
-            transform: scale(1);
-        }
-
-        .modal h2 {
-            color: var(--gold);
-            margin-bottom: 15px;
-            font-size: 1.8rem;
-        }
-
-        .modal p {
-            font-size: 1.2rem;
-            line-height: 1.6;
-            color: #ffccd5;
-            margin-bottom: 25px;
+        @keyframes popUp {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
 
         .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary);
+            background: none;
+            border: none;
+        }
+
+        .modal-content h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            white-space: pre-line;
+            text-align: left;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            object-fit: cover;
+            border: 2px solid var(--secondary);
+        }
+
+        .photos-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .photos-container img {
+            width: 48%;
+            max-height: 200px;
+        }
+
+        .test-mode-btn {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
             background: var(--primary);
             color: white;
             border: none;
-            padding: 10px 25px;
-            border-radius: 25px;
-            font-size: 1rem;
+            padding: 8px 15px;
+            border-radius: 20px;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(201, 24, 74, 0.4);
-            transition: background 0.2s;
-        }
-
-        .close-btn:hover {
-            background: #a4163a;
-        }
-
-        footer {
-            margin-top: auto;
-            font-size: 0.9rem;
-            color: #8d99ae;
-            text-align: center;
-            z-index: 10;
+            font-size: 0.85rem;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
         }
     </style>
 </head>
 <body>
 
-    <!-- Copos de nieve -->
-    <script>
-        for (let i = 0; i < 40; i++) {
-            const snow = document.createElement('div');
-            snow.classList.add('snowflake');
-            snow.style.left = Math.random() * 100 + 'vw';
-            snow.style.top = (Math.random() * -100) + 'vh';
-            snow.style.animationDuration = (Math.random() * 3 + 2) + 's';
-            snow.style.animationDelay = (Math.random() * 5) + 's';
-            snow.style.width = snow.style.height = (Math.random() * 6 + 3) + 'px';
-            document.body.appendChild(snow);
-        }
-    </script>
+    <!-- Nieve y corazones -->
+    <div id="snow-container"></div>
 
-    <header>
-        <h1>Calendario para Lara 👑</h1>
-        <p class="subtitle">Para mi gordita bella, te amo y esto lo hice con mucho amor para que los días sin mí los pases como si estoy con vos mi niña bella 💕✨</p>
-    </header>
-
-    <div class="controls">
-        <button class="preview-btn" id="togglePreview">🔍 Modo Prueba (Abrir todos)</button>
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcome-screen">
+        <h1>PARA MI LARA, MI PEQUE BELLA 💘💘</h1>
+        <p>He preparado este rincón mágico especialmente para vos. Cada día de diciembre guarda una sorpresa, una foto y un pedacito de mi corazón para acompañarte hasta Navidad. 🎄✨</p>
+        <button class="btn-open" id="startBtn">Abrir tu Calendario 🎁💖</button>
     </div>
 
-    <div class="calendar-grid" id="calendarGrid"></div>
+    <!-- Calendario Principal -->
+    <div id="main-calendar">
+        <header>
+            <h2>Calendario de Adviento para Lara 👑💖</h2>
+            <p class="subtitle">Una sorpresa con mucho amor para cada día de diciembre</p>
+        </header>
 
-    <!-- Modal de Premio/Frase -->
+        <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <!-- Modal -->
     <div class="modal" id="modal">
         <div class="modal-content">
-            <h2 id="modalTitle">Día 1</h2>
-            <p id="modalText">Aquí irá el mensaje hermoso para ti.</p>
-            <button class="close-btn" id="closeModal">¡Me encanta! ❤️</button>
+            <button class="close-btn" id="closeModal">&times;</button>
+            <h3 id="modalTitle"></h3>
+            <div id="modalBody"></div>
         </div>
     </div>
 
-    <footer>
-        Hecho con todo mi corazón para ti 💖
-    </footer>
+    <button class="test-mode-btn" id="testModeBtn">Modo Prueba: ON/OFF</button>
 
     <script>
-        // CONTENIDO DE LOS 24 DÍAS (¡Puedes editar aquí los mensajes o premios cuando quieras!)
-        const ADVENT_CONTENT = {
-            1: { title: "Día 1 💖", text: "¡Empieza diciembre mi vida! Aunque hoy no esté a tu lado, recuerda que eres lo más hermoso que tengo. ¡Te amo con el alma!" },
-            2: { title: "Día 2 ✨", text: "Premio: Un abrazo gigante y apretado para cuando nos volvamos a ver. ¡Eres mi reina!" },
-            3: { title: "Día 3 🌹", text: "Frase: Tu sonrisa es lo que ilumina mis días, incluso a la distancia." },
-            4: { title: "Día 4 🍫", text: "Premio: Vale por tu chocolate favorito la próxima vez que salgamos juntos." },
-            5: { title: "Día 5 👑", text: "Frase: No importa cuántos kilómetros nos separen, mi corazón siempre está contigo." },
-            6: { title: "Día 6 💫", text: "Premio: Una videollamada sin límite de tiempo hablando de lo mucho que nos amamos." },
-            7: { title: "Día 7 🧸", text: "Frase: Eres mi casualidad más bonita y mi certeza para toda la vida." },
-            8: { title: "Día 8 💌", text: "Premio: Una carta escrita a mano con todo lo que siento por ti." },
-            9: { title: "Día 9 🌟", text: "Frase: Cada día a tu lado (o pensándote) es un regalo maravilloso." },
-            10: { title: "Día 10 ☕", text: "Premio: Una cita romántica de café o helado pagada por mí." },
-            11: { title: "Día 11 💖", text: "Frase: Tienes el poder de alegrar mis días con un solo mensaje." },
-            12: { title: "Día 12 🎶", text: "Premio: Una playlist personalizada con canciones que me recuerdan a ti." },
-            13: { title: "Día 13 🌙", text: "Frase: Bajo la misma luna, sé que tú también estás pensando en mí." },
-            14: { title: "Día 14 🎁", text: "Premio: Un detalle sorpresa que te tengo guardado." },
-            15: { title: "Día 15 🔥", text: "Frase: Eres la persona más hermosa y especial de este mundo." },
-            16: { title: "Día 16 🌸", text: "Premio: Un masaje relajante cuando nos veamos." },
-            17: { title: "Día 17 💫", text: "Frase: Contigo aprendí lo que significa amar de verdad." },
-            18: { title: "Día 18 🍕", text: "Premio: Noche de película y tu comida favorita elegida por ti." },
-            19: { title: "Día 19 👑", text: "Frase: Eres la reina de mi corazón y de mi vida entera." },
-            20: { title: "Día 20 ✈️", text: "Premio: Contar los días que faltan para abrazarte fuerte." },
-            21: { title: "Día 21 💕", text: "Frase: Tu amor me da fuerzas para superar cualquier distancia." },
-            22: { title: "Día 22 ✨", text: "Premio: Un cumplido sincero por cada hora del día." },
-            23: { title: "Día 23 🎄", text: "Frase: Ya casi llega Nochebuena, pero tú eres mi mejor regalo de Navidad." },
-            24: { title: "Día 24 🎁", text: "¡Feliz Nochebuena mi amor! Te amo con todo mi corazón, eres mi vida entera." }
+        // Contenido de los 24 días con fotos y dedicatorias
+        const calendarData = {
+            1: { title: "Día 1 💖", text: "Para mi gordita bella, te amo y esto lo hice con mucho amor y cariño para que los días sin mí los pases como si estoy con vos mi niña bella.", photo: "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600" },
+            2: { title: "Día 2 ✨", text: "¡Un día más cerquita de vernos! Acuérdate de lo hermosa que sos y de cuánto te amo." },
+            3: { title: "Día 3 🍫", text: "Disfruta mucho tu día hoy. Te mando un abrazo gigante a la distancia." },
+            4: { title: "Día 4 💌", text: "Sos mi persona favorita en el mundo entero. ¡Que tengas un día hermosísimo!" },
+            5: { title: "Día 5 📸", text: "Mirate lo hermosa que sos sonriendo. ¡Te amo con toda el alma!", photo: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=600" },
+            6: { title: "Día 6 🌟", text: "Cada día que pasa es uno menos para fundirnos en un abrazo." },
+            7: { title: "Día 7 💫", text: "Imposible mirar esta foto y no sonreír. Sos perfecta.", photo: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600" },
+            8: { title: "Día 8 ☕", text: "Tomate un ratito hoy para pensar en algo lindo... como en nosotros dos." },
+            9: { title: "Día 9 💖", text: "Sos la casualidad más hermosa que llegó a mi vida." },
+            10: { title: "Día 10 ✨", text: "¡Mitad de semana casi! Acuérdate de que brillas con luz propia.", photo: "https://images.unsplash.com/photo-1545610639-65230dc372f5?w=600" },
+            11: { title: "Día 11 🌹", text: "Tenerte en mi vida es el regalo más grande del mundo." },
+            12: { title: "Día 12 🌙", text: "Bajo la misma luna o el mismo sol, siempre estoy pensando en vos." },
+            13: { title: "Día 13 🎵", text: "Ponete tu canción favorita hoy y sonríe fuerte." },
+            14: { title: "Día 14 🧸", text: "Te extraño muchísimo, mi niña bella. ¡Ya falta menos!" },
+            15: { title: "Día 15 📸", text: "Hermosa por fuera y por dentro. Te amo muchísimo.", photo: "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=600" },
+            16: { title: "Día 16 💫", text: "Sos el motivo por el cual mis días tienen color." },
+            17: { title: "Día 17 🕯️", text: "Que tengas una hermosa jornada hoy, mi amor." },
+            18: { title: "Día 18 🎁", text: "Cada momento a tu lado es único e inolvidable." },
+            19: { title: "Día 19 ⭐", text: "Preparate mentalmente porque cuando nos veamos te voy a dar muchos besos." },
+            20: { title: "Día 20 📸", text: "¡Qué fotaza! Sos el amor de mi vida entero.", photo: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600" },
+            21: { title: "Día 21 📸", text: "Inseparables pase lo que pase.", photo: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600" },
+            22: { title: "Día 22 🎄", text: "¡Ya casi llega Navidad! La época más linda para pasarla juntos." },
+            23: { title: "Día 23 📸", text: "Último día antes de la gran sorpresa de mañana. ¡Te amo!", photo: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=600" },
+            24: { 
+                title: "Día 24 🎄❤️ - ¡Feliz Navidad!", 
+                text: `Mi peque, mi galletita de jengibre 🫚 
+Llegaste a mi vida y me regalaste momentos que quiero guardar siempre en mi corazón.
+Quiero que sepas que sos una persona muy especial para mí. Me encantan tus abrazos, tus besos, tu sonrisa y hasta esas pequeñas cosas tuyas que quizás vos no notás, pero que yo adoro.
+Si pudiera pedir un regalo esta Navidad, sería seguir compartiendo momentos con vos, seguir creando recuerdos y tener muchísimas más fotos juntos.
+Gracias por ser vos, por cada momento y por formar parte de mi vida.
+Espero que nunca dudes de lo mucho que valés y de lo linda que sos para mí.
+
+Feliz Navidad, mi amor. Te Amoo muchísimo. ❤️
+Siempre tuyo, tu goldito 🫶🏻🫶🏻`, 
+                photos: [
+                    "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600",
+                    "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600"
+                ] 
+            }
         };
 
-        let previewMode = false;
+        let testMode = false;
+
+        // Nieve y corazones animados
+        const snowContainer = document.getElementById('snow-container');
+        for (let i = 0; i < 40; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+            snowflake.style.width = snowflake.style.height = (Math.random() * 5 + 3) + 'px';
+            snowflake.innerHTML = Math.random() > 0.5 ? '💖' : '';
+            if(snowflake.innerHTML) {
+                snowflake.style.background = 'transparent';
+                snowflake.style.fontSize = '12px';
+            }
+            snowContainer.appendChild(snowflake);
+        }
+
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const mainCalendar = document.getElementById('main-calendar');
+        const startBtn = document.getElementById('startBtn');
         const grid = document.getElementById('calendarGrid');
         const modal = document.getElementById('modal');
         const modalTitle = document.getElementById('modalTitle');
-        const modalText = document.getElementById('modalText');
+        const modalBody = document.getElementById('modalBody');
         const closeModal = document.getElementById('closeModal');
-        const togglePreviewBtn = document.getElementById('togglePreview');
+        const testModeBtn = document.getElementById('testModeBtn');
 
-        // Cargar estado guardado en el navegador
-        function getOpenedDays() {
-            const saved = localStorage.getItem('lara_advent_opened');
-            return saved ? JSON.parse(saved) : [];
-        }
-
-        function saveOpenedDays(opened) {
-            localStorage.setItem('lara_advent_opened', JSON.stringify(opened));
-        }
+        startBtn.addEventListener('click', () => {
+            welcomeScreen.style.display = 'none';
+            mainCalendar.style.display = 'flex';
+            renderCalendar();
+        });
 
         function renderCalendar() {
             grid.innerHTML = '';
-            const openedDays = getOpenedDays();
-            
-            // Fecha actual real (Diciembre 2026 o simulada)
-            const now = new Date();
-            const currentMonth = now.getMonth(); // 11 es Diciembre
-            const currentDay = now.getDate();
+            const today = new Date();
+            const currentDay = today.getDate();
+            const currentMonth = today.getMonth() + 1;
 
             for (let day = 1; day <= 24; day++) {
                 const card = document.createElement('div');
-                card.classList.add('card');
+                card.classList.add('day-card');
 
-                // Lógica de desbloqueo (Diciembre y día correspondiente, o modo prueba)
-                const isUnlocked = previewMode || (currentMonth === 11 && currentDay >= day);
-                const isOpened = openedDays.includes(day);
+                const isOpened = localStorage.getItem(`day_${day}`) === 'opened';
+                if (isOpened) card.classList.add('opened');
 
-                if (isOpened) {
-                    card.classList.add('opened');
-                } else if (!isUnlocked) {
+                const isUnlocked = testMode || (currentMonth > 12 || (currentMonth === 12 && currentDay >= day));
+
+                if (!isUnlocked) {
                     card.classList.add('locked');
                 }
 
                 card.innerHTML = `
-                    <div class="card-number">${day}</div>
-                    <div class="card-icon">${isOpened ? '❤️' : (isUnlocked ? '🎁' : '🔒')}</div>
+                    <div class="day-number">${day}</div>
+                    <div class="day-status">${isOpened ? '✨ Abierto' : (isUnlocked ? '🎁 ¡Abrir!' : '🔒 Bloqueado')}</div>
                 `;
 
                 card.addEventListener('click', () => {
                     if (!isUnlocked) {
-                        alert(`¡Paciencia mi amor! Este regalito se abre el 1 de diciembre (o cuando llegue el día ${day}). 🤫❤️`);
+                        alert("¡Falta poquito! Este día se abrirá cuando llegue su fecha 🗓️💖");
                         return;
                     }
-
-                    // Marcar como abierto
-                    if (!openedDays.includes(day)) {
-                        openedDays.push(day);
-                        saveOpenedDays(openedDays);
-                    }
-
-                    // Mostrar contenido en el modal
-                    const content = ADVENT_CONTENT[day];
-                    modalTitle.textContent = content.title;
-                    modalText.textContent = content.text;
-                    modal.classList.add('active');
-                    renderCalendar();
+                    openDay(day);
                 });
 
                 grid.appendChild(card);
             }
         }
 
+        function openDay(day) {
+            const data = calendarData[day];
+            modalTitle.textContent = data.title;
+            
+            let contentHtml = `<p>${data.text}</p>`;
+
+            if (data.photo) {
+                contentHtml = `<img src="${data.photo}" alt="Foto del día">` + contentHtml;
+            } else if (data.photos) {
+                contentHtml = `<div class="photos-container">` + 
+                    data.photos.map(p => `<img src="${p}" alt="Foto especial">`).join('') + 
+                    `</div>` + contentHtml;
+            }
+
+            modalBody.innerHTML = contentHtml;
+            modal.style.display = 'flex';
+
+            localStorage.setItem(`day_${day}`, 'opened');
+            renderCalendar();
+        }
+
         closeModal.addEventListener('click', () => {
-            modal.classList.remove('active');
+            modal.style.display = 'none';
         });
 
-        // Botón para activar/desactivar modo prueba (ver todos hoy mismo)
-        togglePreviewBtn.addEventListener('click', () => {
-            previewMode = !previewMode;
-            togglePreviewBtn.textContent = previewMode ? "🔒 Modo Normal (Fechas reales)" : "🔍 Modo Prueba (Abrir todos)";
-            togglePreviewBtn.style.backgroundColor = previewMode ? "#d90429" : "#43aa8b";
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) modal.style.display = 'none';
+        });
+
+        testModeBtn.addEventListener('click', () => {
+            testMode = !testMode;
+            testModeBtn.style.background = testMode ? '#4bb543' : 'var(--primary)';
+            testModeBtn.textContent = testMode ? 'Modo Prueba: ON' : 'Modo Prueba: OFF';
             renderCalendar();
         });
-
-        // Inicializar
-        renderCalendar();
     </script>
 </body>
 </html>
