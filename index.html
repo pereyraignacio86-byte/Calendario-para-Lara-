@@ -39,7 +39,6 @@
             padding: 20px;
         }
 
-        /* Nieve cayendo */
         .snowflake {
             position: fixed;
             top: -10px;
@@ -57,7 +56,6 @@
             100% { transform: translateY(105vh) translateX(-20px); }
         }
 
-        /* Contenedor Principal */
         .container {
             max-width: 900px;
             width: 100%;
@@ -87,7 +85,6 @@
             margin-bottom: 25px;
         }
 
-        /* Cuadrícula del Calendario */
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -140,7 +137,6 @@
             color: #888;
         }
 
-        /* Modal / Ventana Emergente */
         .modal {
             display: none;
             position: fixed;
@@ -210,27 +206,25 @@
             margin-bottom: 20px;
         }
 
-        /* Botón de Modo Prueba */
         .test-mode-btn {
             margin-top: 30px;
             background: transparent;
             border: 1px dashed var(--accent);
             color: var(--accent);
-            padding: 8px 16px;
+            padding: 10px 20px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.95rem;
             transition: all 0.2s;
         }
 
         .test-mode-btn:hover {
-            background: rgba(212, 175, 55, 0.1);
+            background: rgba(212, 175, 55, 0.15);
         }
     </style>
 </head>
 <body>
 
-    <!-- Contenedor de Nieve -->
     <div id="snow-container"></div>
 
     <div class="container">
@@ -239,14 +233,11 @@
             <p>Cuenta regresiva llena de amor para mi querida Lara</p>
         </header>
 
-        <div class="calendar-grid" id="calendarGrid">
-            <!-- Los días se generan dinámicamente -->
-        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
 
         <button class="test-mode-btn" id="testModeBtn" onclick="toggleTestMode()">Modo Prueba: OFF</button>
     </div>
 
-    <!-- Modal -->
     <div class="modal" id="dayModal">
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal()">&times;</button>
@@ -257,7 +248,6 @@
     </div>
 
     <script>
-        // Mensajes y fotos exactos para cada día
         const calendarData = {
             1: { title: "Día 1 — Mi peque bella 💖", text: "Hola, mi peque bella. ¿Sabés lo mucho que te Amooo? Espero que nunca te olvides de lo hermosa y especial que sos para mí. Sos mi niñita preciosa mi goldaaaaaaaa❤️", photo: "foto1.jpg" },
             2: { title: "Día 2 — Mi princesa 💖", text: "Mi princesa hermosa, si pudiera regalarte algo todos los días, sería una razón nueva para sonreír. Porque tu sonrisa es de mis cosas favoritas. Y tu risa falsa miamorr JAJAJAJJA MI ENANA MI DUENDE", photo: "foto2.jpg" },
@@ -271,109 +261,4 @@
             10: { title: "Día 10 — Mi princesa consentida 👑", text: "Hoy quiero recordarte que merecés muchos mimos, mucho amor y que te traten con toda la ternura del mundo.", photo: "foto10.jpg" },
             11: { title: "Día 11 — Una cosita que amo 🥰", text: "¿Sabés qué amo? Cuando te reís, cuando me mirás y cuando me hablás con esa vocecita tuya. Ay, mi niña, me tenés enamoradito.", photo: "foto11.jpg" },
             12: { title: "Día 12 — Vale por mimitos 🧸", text: "VALE POR: una tarde de abrazos, caricias en el pelito y muchos mimos para mi osito bebé tierno. 🧸", photo: "foto12.jpg" },
-            13: { title: "Día 13 — Mi galletita de jengibre 🍪", text: "Mi galletita de jengibre, si tuviera que elegir mil veces a alguien para compartir mis días, mil veces volvería a elegirte a vos.", photo: "foto13.jpg" },
-            14: { title: "Día 14 — Mi cosita chiquita 💕", text: "Sos mi cosita chiquita, mi niña hermosa, esa personita a la que quiero cuidar, hacer reír y recordarle lo mucho que vale.", photo: "foto14.jpg" },
-            15: { title: "Día 15 — Mi tulipán favorito 🌷", text: "Ojalá pudiera verte con mis ojos por un ratito, así entenderías por qué me parecés tan hermosa, mi tulipán.", photo: "foto15.jpg" },
-            16: { title: "Día 16 — Un secreto 🤫", text: "Te voy a contar un secreto, mi larita bb: a veces me quedo mirando nuestras fotos y sonrío como un tonto JAJAJAJJA, así de enamorado me tenesss", photo: "foto16.jpg" },
-            17: { title: "Día 17 — Vale por una cita ☕", text: "VALE POR: una caminata juntitos, agarraditos de la mano, hablando de cualquier cosita y disfrutando de estar juntos.", photo: "foto17.jpg" },
-            18: { title: "Día 18 — Mi CAROCITO 🌟", text: "Carocito mío, si supieras lo mucho que me gusta molestarte, hacerte reír y llenarte de apodos raros.", photo: "foto18.jpg" },
-            19: { title: "Día 19 — Mi niña de ojos bonitos 👀", text: "No importa si tenés un día hermoso o uno horrible, para mí siempre vas a ser mi niña preciosa.", photo: "foto19.jpg" },
-            20: { title: "Día 20 — MI ESPOSA 💍", text: "CUANDO LLEGUES A ESTE DIA TE DOY EL VALE MANDAME CAP Y TE LO DOY", photo: "foto20.jpg" },
-            21: { title: "Día 21 — Mi osito bebé 🧸", text: "Quiero que hoy te acuerdes de que sos muy querida, mi osito bebé tierno. Ojalá nunca te falten motivos para sonreír.", photo: "foto21.jpg" },
-            22: { title: "Día 22 — Mi princesa 💖", text: "Cada día que pasa a tu lado es un regalo enorme. Gracias por ser tan hermosa conmigo, mi amor.", photo: "foto22.jpg" },
-            23: { title: "Día 23 — Cuenta regresiva 🎄", text: "Ya falta nada para celebrar las fiestas y pasarlo juntos. Te amo con todo mi corazón, mi vida.", photo: "foto23.jpg" },
-            24: { title: "Día 24 — ¡Feliz Navidad, mi amor! 🎄", text: "Para mi gordita bella, te amo y esto lo hice con mucho amor y cariño para que los días sin mí los pases como si estoy con vos mi niña bella. ¡Feliz Navidad!", photo: ["foto24a.jpg", "foto24b.jpg"] }
-        };
-
-        let testMode = false;
-
-        function createSnowflakes() {
-            const snowContainer = document.getElementById('snow-container');
-            const count = 35;
-            for (let i = 0; i < count; i++) {
-                const star = document.createElement('div');
-                star.classList.add('snowflake');
-                star.style.left = `${Math.random() * 100}vw`;
-                star.style.top = `${Math.random() * -100}vh`;
-                const size = Math.random() * 4 + 2;
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                star.style.animationDuration = `${Math.random() * 5 + 5}s`;
-                star.style.animationDelay = `${Math.random() * 5}s`;
-                snowContainer.appendChild(star);
-            }
-        }
-
-        function renderCalendar() {
-            const grid = document.getElementById('calendarGrid');
-            grid.innerHTML = '';
-            const today = new Date();
-            const currentDay = today.getDate();
-            const currentMonth = today.getMonth() + 1; // 12 es diciembre
-
-            for (let i = 1; i <= 24; i++) {
-                const card = document.createElement('div');
-                card.classList.add('day-card');
-
-                // Lógica de desbloqueo (Diciembre o Modo Prueba)
-                let isUnlocked = testMode || (currentMonth === 12 && currentDay >= i);
-
-                if (!isUnlocked) {
-                    card.classList.add('locked');
-                } else {
-                    card.onclick = () => openDay(i);
-                }
-
-                card.innerHTML = `
-                    <div class="day-number">${i}</div>
-                    <div class="day-label">${isUnlocked ? 'Abrir 🎁' : 'Bloqueado 🔒'}</div>
-                `;
-                grid.appendChild(card);
-            }
-        }
-
-        function openDay(dayNum) {
-            const data = calendarData[dayNum];
-            if (!data) return;
-
-            document.getElementById('modalTitle').innerText = data.title;
-            document.getElementById('modalText').innerText = data.text;
-
-            const mediaContainer = document.getElementById('modalMediaContainer');
-            mediaContainer.innerHTML = '';
-
-            if (Array.isArray(data.photo)) {
-                data.photo.forEach(p => {
-                    const img = document.createElement('img');
-                    img.src = p;
-                    img.classList.add('modal-img');
-                    mediaContainer.appendChild(img);
-                });
-            } else if (data.photo) {
-                const img = document.createElement('img');
-                img.src = data.photo;
-                img.classList.add('modal-img');
-                mediaContainer.appendChild(img);
-            }
-
-            document.getElementById('dayModal').style.display = 'flex';
-        }
-
-        function closeModal() {
-            document.getElementById('dayModal').style.display = 'none';
-        }
-
-        function toggleTestMode() {
-            testMode = !testMode;
-            const btn = document.getElementById('testModeBtn');
-            btn.innerText = testMode ? "Modo Prueba: ON" : "Modo Prueba: OFF";
-            renderCalendar();
-        }
-
-        window.onload = () => {
-            createSnowflakes();
-            renderCalendar();
-        };
-    </script>
-</body>
-</html>
+            13: { title: "Día 13 — Mi galletita de jengibre 🍪", text: "Mi gal
