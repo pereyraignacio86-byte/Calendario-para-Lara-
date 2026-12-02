@@ -3,133 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendario de Adviento para Lara 🎄✨</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>Calendario de Adviento para Lara</title>
     <style>
-        :root {
-            --primary: #5c061c;
-            --primary-dark: #3a0311;
-            --accent: #d4af37;
-            --bg-dark: #120306;
-            --card-bg: rgba(92, 6, 28, 0.9);
-            --text-light: #fdfbf7;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #120306;
+            color: #fdfbf7;
+            margin: 0;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            overflow-x: hidden;
-            position: relative;
+            min-height: 100vh;
             background-image: linear-gradient(rgba(18, 3, 6, 0.85), rgba(18, 3, 6, 0.85)), url('fondo.jpg');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
-            padding: 20px;
         }
 
-        /* Nieve cayendo */
-        .snowflake {
-            position: fixed;
-            top: -10px;
-            background: #ffffff;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: fall linear infinite;
-            z-index: 1000;
-            opacity: 0.8;
-        }
-
-        @keyframes fall {
-            0% { transform: translateY(-10px) translateX(0); }
-            50% { transform: translateY(50vh) translateX(20px); }
-            100% { transform: translateY(105vh) translateX(-20px); }
-        }
-
-        /* Contenedor Principal */
         .container {
-            max-width: 900px;
+            max-width: 800px;
             width: 100%;
-            background: rgba(20, 3, 7, 0.8);
-            backdrop-filter: blur(12px);
-            border: 2px solid var(--accent);
-            border-radius: 24px;
-            padding: 30px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-            margin-top: 20px;
-            margin-bottom: 40px;
             text-align: center;
-            z-index: 2;
         }
 
-        header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: var(--accent);
-            margin-bottom: 10px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        h1 {
+            color: #d4af37;
+            margin-bottom: 5px;
         }
 
-        header p {
-            font-size: 1.1rem;
+        p {
             color: #f3e9d2;
             margin-bottom: 25px;
         }
 
-        /* Cuadrícula del Calendario */
-        .calendar-grid {
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 12px;
         }
 
-        .day-card {
-            background: var(--card-bg);
-            border: 1.5px solid var(--accent);
-            border-radius: 14px;
-            padding: 18px 10px;
+        .card {
+            background: rgba(92, 6, 28, 0.85);
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            padding: 20px 10px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 90px;
+            text-align: center;
+            transition: 0.2s;
         }
 
-        .day-card:hover {
-            transform: translateY(-5px);
-            background: var(--primary);
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        .card:hover {
+            background: #5c061c;
+            transform: scale(1.03);
         }
 
-        .day-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--accent);
+        .card-num {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
         }
 
-        .day-label {
+        .card-txt {
             font-size: 0.8rem;
-            color: #e2d4bc;
-            margin-top: 4px;
+            color: #f3e9d2;
+            margin-top: 5px;
         }
 
-        /* Modal / Ventana Emergente */
+        /* Ventana emergente (Modal) */
         .modal {
             display: none;
             position: fixed;
@@ -137,100 +77,139 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(8px);
+            background: rgba(0,0,0,0.8);
             justify-content: center;
             align-items: center;
-            z-index: 2000;
             padding: 20px;
+            z-index: 100;
         }
 
         .modal-content {
             background: #20040a;
-            border: 2px solid var(--accent);
-            border-radius: 20px;
-            max-width: 500px;
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            max-width: 450px;
             width: 100%;
             padding: 25px;
             text-align: center;
             position: relative;
-            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
-            animation: modalOpen 0.3s ease;
-            max-height: 90vh;
-            overflow-y: auto;
         }
 
-        @keyframes modalOpen {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .close-btn {
+        .close {
             position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.8rem;
-            color: var(--accent);
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #d4af37;
             cursor: pointer;
             background: none;
             border: none;
         }
 
         .modal-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            color: var(--accent);
+            color: #d4af37;
+            font-size: 1.5rem;
             margin-bottom: 15px;
         }
 
-        .modal-img {
-            width: 100%;
-            max-height: 300px;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 1px solid var(--accent);
-            margin-bottom: 15px;
+        .modal-body {
+            color: #fdfbf7;
+            font-size: 1.1rem;
+            line-height: 1.5;
         }
 
-        .modal-text {
-            font-size: 1.05rem;
-            color: var(--text-light);
-            line-height: 1.6;
-            margin-bottom: 20px;
+        .test-btn {
+            margin-top: 30px;
+            background: transparent;
+            border: 1px dashed #d4af37;
+            color: #d4af37;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
 
-    <!-- Contenedor de Nieve -->
-    <div id="snow-container"></div>
-
     <div class="container">
-        <header>
-            <h1>Calendario de Adviento 🎄✨</h1>
-            <p>Cuenta regresiva llena de amor para mi querida Lara</p>
-        </header>
+        <h1>Calendario de Adviento 🎄✨</h1>
+        <p>Para mi querida Lara</p>
 
-        <div class="calendar-grid" id="calendarGrid">
-            <!-- Los días se generan dinámicamente -->
-        </div>
+        <div class="grid" id="grid"></div>
+
+        <button class="test-btn" onclick="toggleTest()">Modo Prueba: OFF</button>
     </div>
 
     <!-- Modal -->
-    <div class="modal" id="dayModal">
+    <div class="modal" id="modal">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal()">&times;</button>
-            <h2 class="modal-title" id="modalTitle">Título</h2>
-            <div id="modalMediaContainer"></div>
-            <p class="modal-text" id="modalText">Mensaje aquí...</p>
+            <button class="close" onclick="closeModal()">&times;</button>
+            <h2 class="modal-title" id="mTitle"></h2>
+            <p class="modal-body" id="mText"></p>
         </div>
     </div>
 
     <script>
-        // Mensajes y fotos exactos para cada día
-        const calendarData = {
-            1: { title: "Día 1 — Mi peque bella 💖", text: "Hola, mi peque bella. ¿Sabés lo mucho que te Amooo? Espero que nunca te olvides de lo hermosa y especial que sos para mí. Sos mi niñita preciosa mi goldaaaaaaaa❤️", photo: "foto1.jpg" },
-            2: { title: "Día 2 — Mi princesa 💖", text: "Mi princesa hermosa, si pudiera regalarte algo todos los días, sería una razón nueva para sonreír. Porque tu sonrisa es de mis cosas favoritas. Y tu risa falsa miamorr JAJAJAJJA MI ENANA MI DUENDE", photo: "foto2.jpg" },
-            3: { title: "Día 3 — Mi osito bebé tierno 🧸", text: "Ay, mi osito bebé tierno, no sabés las ganas que tengo de llenarte de abrazos, besitos y mimitos. Sos una cosita demasiado hermosa.", photo: "foto3.jpg" },
-            4: { title: "Día 4 — Vale por abrazos 🫂", text: "VALE POR: todos los abrazos que quiera mi niña, sin límite y sin vencimiento. Se puede canjear en cualquier momento. ❤️", photo: "foto4.jpg" },
-            5: { title: "Día 5
+        const frases = {
+            1: { title: "Día 1 💖", text: "Hola, mi peque bella. ¿Sabés lo mucho que te Amooo? Espero que nunca te olvides de lo hermosa y especial que sos para mí. Sos mi niñita preciosa mi goldaaaaaaaa❤️" },
+            2: { title: "Día 2 💖", text: "Mi princesa hermosa, si pudiera regalarte algo todos los días, sería una razón nueva para sonreír. Porque tu sonrisa es de mis cosas favoritas. Y tu risa falsa miamorr JAJAJAJJA MI ENANA MI DUENDE" },
+            3: { title: "Día 3 🧸", text: "Ay, mi osito bebé tierno, no sabés las ganas que tengo de llenarte de abrazos, besitos y mimitos. Sos una cosita demasiado hermosa." },
+            4: { title: "Día 4 🫂", text: "VALE POR: todos los abrazos que quiera mi niña, sin límite y sin vencimiento. Se puede canjear en cualquier momento. ❤️" },
+            5: { title: "Día 5 🌷", text: "Mi tulipancito hermoso, así como las flores alegran un jardín, vos alegrás mis días. Nunca dejes de ser esa personita tan linda." },
+            6: { title: "Día 6 🐛", text: "Mi gorgojito precioso, no sé cómo explicarte que hasta tus pequeñas mañas me parecen lindas. Sos mi gorgojo favorito." },
+            7: { title: "Día 7 😘", text: "Mi peque, hoy tenés un vale especial por infinitos besitos. En la frente, en los cachetitos y en esa naricita hermosa tuya. Y también morder esa nariz" },
+            8: { title: "Día 8 ✨", text: "Quiero que siempre te veas con los mismos ojitos con los que te veo yo. Porque para mí sos una niña preciosa, por dentro y por fuera." },
+            9: { title: "Día 9 💌", text: "Mi amor, si hoy me extrañás, imaginá que te estoy abrazando fuerte y diciéndote al oído cuánto te quiero, mi peque bella." },
+            10: { title: "Día 10 👑", text: "Hoy quiero recordarte que merecés muchos mimos, mucho amor y que te traten con toda la ternura del mundo." },
+            11: { title: "Día 11 🥰", text: "¿Sabés qué amo? Cuando te reís, cuando me mirás y cuando me hablás con esa vocecita tuya. Ay, mi niña, me tenés enamoradito." },
+            12: { title: "Día 12 🧸", text: "VALE POR: una tarde de abrazos, caricias en el pelito y muchos mimos para mi osito bebé tierno. 🧸" },
+            13: { title: "Día 13 🍪", text: "Mi galletita de jengibre, si tuviera que elegir mil veces a alguien para compartir mis días, mil veces volvería a elegirte a vos." },
+            14: { title: "Día 14 💕", text: "Sos mi cosita chiquita, mi niña hermosa, esa personita a la que quiero cuidar, hacer reír y recordarle lo mucho que vale." },
+            15: { title: "Día 15 🌷", text: "Ojalá pudiera verte con mis ojos por un ratito, así entenderías por qué me parecés tan hermosa, mi tulipán." },
+            16: { title: "Día 16 🤫", text: "Te voy a contar un secreto, mi larita bb: a veces me quedo mirando nuestras fotos y sonrío como un tonto JAJAJAJJA, así de enamorado me tenesss" },
+            17: { title: "Día 17 ☕", text: "VALE POR: una caminata juntitos, agarraditos de la mano, hablando de cualquier cosita y disfrutando de estar juntos." },
+            18: { title: "Día 18 🌟", text: "Carocito mío, si supieras lo mucho que me gusta molestarte, hacerte reír y llenarte de apodos raros." },
+            19: { title: "Día 19 👀", text: "No importa si tenés un día hermoso o uno horrible, para mí siempre vas a ser mi niña preciosa." },
+            20: { title: "Día 20 💍", text: "CUANDO LLEGUES A ESTE DIA TE DOY EL VALE MANDAME CAP Y TE LO DOY" },
+            21: { title: "Día 21 🧸", text: "Quiero que hoy te acuerdes de que sos muy querida, mi osito bebé tierno. Ojalá nunca te falten motivos para sonreír." },
+            22: { title: "Día 22 💖", text: "Cada día que pasa a tu lado es un regalo enorme. Gracias por ser tan hermosa conmigo, mi amor." },
+            23: { title: "Día 23 🎄", text: "Ya falta nada para celebrar las fiestas y pasarlo juntos. Te amo con todo mi corazón, mi vida." },
+            24: { title: "Día 24 🎄", text: "Para mi gordita bella, te amo y esto lo hice con mucho amor y cariño para que los días sin mí los pases como si estoy con vos mi niña bella. ¡Feliz Navidad!" }
+        };
+
+        let test = false;
+
+        function buildGrid() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            const today = new Date().getDate();
+            const month = new Date().getMonth() + 1;
+
+            for (let i = 1; i <= 24; i++) {
+                let unlocked = test || (month === 12 && today >= i);
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<div class="card-num">${i}</div><div class="card-txt">${unlocked ? 'Abrir 🎁' : 'Bloqueado 🔒'}</div>`;
+                
+                if (unlocked) {
+                    card.onclick = () => openModal(i);
+                } else {
+                    card.style.opacity = "0.5";
+                }
+                grid.appendChild(card);
+            }
+        }
+
+        function openModal(day) {
+            document.getElementById('mTitle').innerText = frases[day].title;
+            document.getElementById('mText').innerText = frases[day].text;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function toggleTest() {
+            test = !test;
+            document.
