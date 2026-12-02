@@ -8,10 +8,9 @@
     <style>
         :root {
             --primary: #5c061c;
-            --primary-dark: #3a0311;
             --accent: #d4af37;
             --bg-dark: #120306;
-            --card-bg: rgba(92, 6, 28, 0.85);
+            --card-bg: rgba(92, 6, 28, 0.9);
             --text-light: #fdfbf7;
         }
 
@@ -39,6 +38,7 @@
             padding: 20px;
         }
 
+        /* Nieve cayendo */
         .snowflake {
             position: fixed;
             top: -10px;
@@ -56,10 +56,11 @@
             100% { transform: translateY(105vh) translateX(-20px); }
         }
 
+        /* Contenedor Principal */
         .container {
             max-width: 900px;
             width: 100%;
-            background: rgba(20, 3, 7, 0.75);
+            background: rgba(20, 3, 7, 0.8);
             backdrop-filter: blur(12px);
             border: 2px solid var(--accent);
             border-radius: 24px;
@@ -85,6 +86,7 @@
             margin-bottom: 25px;
         }
 
+        /* Cuadrícula del Calendario */
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -107,7 +109,7 @@
             min-height: 90px;
         }
 
-        .day-card:hover:not(.locked) {
+        .day-card:hover {
             transform: translateY(-5px);
             background: var(--primary);
             box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
@@ -126,17 +128,7 @@
             margin-top: 4px;
         }
 
-        .day-card.locked {
-            opacity: 0.5;
-            cursor: not-allowed;
-            border-color: #555;
-            background: rgba(30, 30, 30, 0.6);
-        }
-
-        .day-card.locked .day-number, .day-card.locked .day-label {
-            color: #888;
-        }
-
+        /* Modal / Ventana Emergente */
         .modal {
             display: none;
             position: fixed;
@@ -205,26 +197,11 @@
             line-height: 1.6;
             margin-bottom: 20px;
         }
-
-        .test-mode-btn {
-            margin-top: 30px;
-            background: transparent;
-            border: 1px dashed var(--accent);
-            color: var(--accent);
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.95rem;
-            transition: all 0.2s;
-        }
-
-        .test-mode-btn:hover {
-            background: rgba(212, 175, 55, 0.15);
-        }
     </style>
 </head>
 <body>
 
+    <!-- Contenedor de Nieve -->
     <div id="snow-container"></div>
 
     <div class="container">
@@ -233,11 +210,12 @@
             <p>Cuenta regresiva llena de amor para mi querida Lara</p>
         </header>
 
-        <div class="calendar-grid" id="calendarGrid"></div>
-
-        <button class="test-mode-btn" id="testModeBtn" onclick="toggleTestMode()">Modo Prueba: OFF</button>
+        <div class="calendar-grid" id="calendarGrid">
+            <!-- Los días se generan dinámicamente -->
+        </div>
     </div>
 
+    <!-- Modal -->
     <div class="modal" id="dayModal">
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal()">&times;</button>
@@ -248,6 +226,7 @@
     </div>
 
     <script>
+        // Mensajes y fotos exactos para cada día
         const calendarData = {
             1: { title: "Día 1 — Mi peque bella 💖", text: "Hola, mi peque bella. ¿Sabés lo mucho que te Amooo? Espero que nunca te olvides de lo hermosa y especial que sos para mí. Sos mi niñita preciosa mi goldaaaaaaaa❤️", photo: "foto1.jpg" },
             2: { title: "Día 2 — Mi princesa 💖", text: "Mi princesa hermosa, si pudiera regalarte algo todos los días, sería una razón nueva para sonreír. Porque tu sonrisa es de mis cosas favoritas. Y tu risa falsa miamorr JAJAJAJJA MI ENANA MI DUENDE", photo: "foto2.jpg" },
@@ -255,10 +234,4 @@
             4: { title: "Día 4 — Vale por abrazos 🫂", text: "VALE POR: todos los abrazos que quiera mi niña, sin límite y sin vencimiento. Se puede canjear en cualquier momento. ❤️", photo: "foto4.jpg" },
             5: { title: "Día 5 — Mi tulipán 🌷", text: "Mi tulipancito hermoso, así como las flores alegran un jardín, vos alegrás mis días. Nunca dejes de ser esa personita tan linda.", photo: "foto5.jpg" },
             6: { title: "Día 6 — Mi gorgojo 🐛", text: "Mi gorgojito precioso, no sé cómo explicarte que hasta tus pequeñas mañas me parecen lindas. Sos mi gorgojo favorito.", photo: "foto6.jpg" },
-            7: { title: "Día 7 — Un montón de besitos 😘", text: "Mi peque, hoy tenés un vale especial por infinitos besitos. En la frente, en los cachetitos y en esa naricita hermosa tuya. Y también morder esa nariz", photo: "foto7.jpg" },
-            8: { title: "Día 8 — Mi niña bonita ✨", text: "Quiero que siempre te veas con los mismos ojitos con los que te veo yo. Porque para mí sos una niña preciosa, por dentro y por fuera.", photo: "foto8.jpg" },
-            9: { title: "Día 9 — Para cuando me extrañes 💌", text: "Mi amor, si hoy me extrañás, imaginá que te estoy abrazando fuerte y diciéndote al oído cuánto te quiero, mi peque bella.", photo: "foto9.jpg" },
-            10: { title: "Día 10 — Mi princesa consentida 👑", text: "Hoy quiero recordarte que merecés muchos mimos, mucho amor y que te traten con toda la ternura del mundo.", photo: "foto10.jpg" },
-            11: { title: "Día 11 — Una cosita que amo 🥰", text: "¿Sabés qué amo? Cuando te reís, cuando me mirás y cuando me hablás con esa vocecita tuya. Ay, mi niña, me tenés enamoradito.", photo: "foto11.jpg" },
-            12: { title: "Día 12 — Vale por mimitos 🧸", text: "VALE POR: una tarde de abrazos, caricias en el pelito y muchos mimos para mi osito bebé tierno. 🧸", photo: "foto12.jpg" },
-            13: { title: "Día 13 — Mi galletita de jengibre 🍪", text: "Mi gal
+            7: { title: "Día 7 — Un montón de besitos 😘", text: "Mi peque, hoy tenés un vale especial por infinitos besitos. En la frente, en los cachetitos y en esa nar
