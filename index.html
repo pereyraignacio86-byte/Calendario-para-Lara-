@@ -280,8 +280,8 @@
             19: { title: "Día 19 — Mi niña de ojos bonitos 👀", text: "No importa si tenés un día hermoso o uno horrible, para mí siempre vas a ser mi niña preciosa.", photo: "foto19.jpg" },
             20: { title: "Día 20 — MI ESPOSA 💍", text: "CUANDO LLEGUES A ESTE DIA TE DOY EL VALE MANDAME CAP Y TE LO DOY", photo: "foto20.jpg" },
             21: { title: "Día 21 — Mi osito bebé 🧸", text: "Quiero que hoy te acuerdes de que sos muy querida, mi osito bebé tierno. Ojalá nunca te falten motivos para sonreír.", photo: "foto21.jpg" },
-            22: { title: "Día 22 — Gracias, mi princesa 💖", text: "Gracias por dejarme conocer tu manera de ser, tus ocurrencias, tus enojitos, tus risas y cada una de esas cositas que te hacen ser vos.", photo: "foto22.jpg" },
-            23: { title: "Día 23 — Mi regalo más bonito 🎁", text: "Entre todas las cosas lindas que podría pedir, una de las que más agradezco es haberte conocido, mi tulipán hermoso", photo: "foto23.jpg" },
+            22: { title: "Día 22 — Mi princesa 💖", text: "Cada día que pasa a tu lado es un regalo enorme. Gracias por ser tan hermosa conmigo, mi amor.", photo: "foto22.jpg" },
+            23: { title: "Día 23 — Cuenta regresiva 🎄", text: "Ya falta nada para celebrar las fiestas y pasarlo juntos. Te amo con todo mi corazón, mi vida.", photo: "foto23.jpg" },
             24: { title: "Día 24 — ¡Feliz Navidad, mi amor! 🎄", text: "Para mi gordita bella, te amo y esto lo hice con mucho amor y cariño para que los días sin mí los pases como si estoy con vos mi niña bella. ¡Feliz Navidad!", photo: ["foto24a.jpg", "foto24b.jpg"] }
         };
 
@@ -333,4 +333,47 @@
         }
 
         function openDay(dayNum) {
-            const data = calendarData[dayNum
+            const data = calendarData[dayNum];
+            if (!data) return;
+
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalText').innerText = data.text;
+
+            const mediaContainer = document.getElementById('modalMediaContainer');
+            mediaContainer.innerHTML = '';
+
+            if (Array.isArray(data.photo)) {
+                data.photo.forEach(p => {
+                    const img = document.createElement('img');
+                    img.src = p;
+                    img.classList.add('modal-img');
+                    mediaContainer.appendChild(img);
+                });
+            } else if (data.photo) {
+                const img = document.createElement('img');
+                img.src = data.photo;
+                img.classList.add('modal-img');
+                mediaContainer.appendChild(img);
+            }
+
+            document.getElementById('dayModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('dayModal').style.display = 'none';
+        }
+
+        function toggleTestMode() {
+            testMode = !testMode;
+            const btn = document.getElementById('testModeBtn');
+            btn.innerText = testMode ? "Modo Prueba: ON" : "Modo Prueba: OFF";
+            renderCalendar();
+        }
+
+        window.onload = () => {
+            createSnowflakes();
+            renderCalendar();
+        };
+    </script>
+</body>
+</html>
