@@ -1,265 +1,655 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendario de Adviento para Lara 🎄✨</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #5c061c;
-            --primary-dark: #3a0311;
-            --accent: #d4af37;
-            --bg-dark: #120306;
-            --card-bg: rgba(92, 6, 28, 0.85);
-            --text-light: #fdfbf7;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Lara 🎄❤️</title>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            overflow-x: hidden;
-            position: relative;
-            background-image: linear-gradient(rgba(18, 3, 6, 0.85), rgba(18, 3, 6, 0.85)), url('fondo.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            padding: 20px;
-        }
+<style>
+:root {
+  --gold:#d4af37;
+  --wine:#5c061c;
+  --dark:#120306;
+  --cream:#fdfbf7;
+}
 
-        /* Nieve cayendo */
-        .snowflake {
-            position: fixed;
-            top: -10px;
-            background: #ffffff;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: fall linear infinite;
-            z-index: 1000;
-            opacity: 0.8;
-        }
+* { box-sizing:border-box; margin:0; padding:0; }
 
-        @keyframes fall {
-            0% { transform: translateY(-10px) translateX(0); }
-            50% { transform: translateY(50vh) translateX(20px); }
-            100% { transform: translateY(105vh) translateX(-20px); }
-        }
+body {
+  min-height:100vh;
+  padding:20px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--cream);
+  background:
+    radial-gradient(circle at top,#501020 0%,#20050c 45%,#100207 100%);
+  overflow-x:hidden;
+}
 
-        /* Contenedor Principal */
-        .container {
-            max-width: 900px;
-            width: 100%;
-            background: rgba(20, 3, 7, 0.75);
-            backdrop-filter: blur(12px);
-            border: 2px solid var(--accent);
-            border-radius: 24px;
-            padding: 30px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-            margin-top: 20px;
-            margin-bottom: 40px;
-            text-align: center;
-            z-index: 2;
-        }
+.snow {
+  position:fixed;
+  top:-15px;
+  color:white;
+  pointer-events:none;
+  z-index:10;
+  animation:fall linear forwards;
+}
 
-        header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: var(--accent);
-            margin-bottom: 10px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-        }
+@keyframes fall {
+  to { transform:translateY(110vh) translateX(35px); opacity:.1; }
+}
 
-        header p {
-            font-size: 1.1rem;
-            color: #f3e9d2;
-            margin-bottom: 25px;
-        }
+.container {
+  max-width:950px;
+  margin:25px auto;
+  padding:30px 22px;
+  text-align:center;
+  background:rgba(20,3,7,.82);
+  border:2px solid var(--gold);
+  border-radius:25px;
+  box-shadow:0 15px 50px #0009;
+  backdrop-filter:blur(12px);
+}
 
-        /* Cuadrícula del Calendario */
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,6vw,3.2rem);
+  color:var(--gold);
+  margin-bottom:12px;
+}
 
-        .day-card {
-            background: var(--card-bg);
-            border: 1.5px solid var(--accent);
-            border-radius: 14px;
-            padding: 18px 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 90px;
-        }
+.subtitle {
+  color:#f3e9d2;
+  line-height:1.7;
+  margin-bottom:25px;
+}
 
-        .day-card:hover:not(.locked) {
-            transform: translateY(-5px);
-            background: var(--primary);
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
-        }
+.decoration {
+  font-size:30px;
+  margin-bottom:15px;
+}
 
-        .day-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--accent);
-        }
+.progress {
+  height:7px;
+  background:#49313a;
+  border-radius:20px;
+  overflow:hidden;
+  margin:20px 0 8px;
+}
 
-        .day-label {
-            font-size: 0.8rem;
-            color: #e2d4bc;
-            margin-top: 4px;
-        }
+.progress-bar {
+  height:100%;
+  width:0%;
+  background:var(--gold);
+  transition:width .5s;
+}
 
-        .day-card.locked {
-            opacity: 0.5;
-            cursor: not-allowed;
-            border-color: #555;
-            background: rgba(30, 30, 30, 0.6);
-        }
+.progress-label {
+  color:#d8c5a0;
+  font-size:12px;
+}
 
-        .day-card.locked .day-number, .day-card.locked .day-label {
-            color: #888;
-        }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(115px,1fr));
+  gap:13px;
+  margin-top:25px;
+}
 
-        /* Modal / Ventana Emergente */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(8px);
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            padding: 20px;
-        }
+.day {
+  min-height:105px;
+  padding:15px 8px;
+  border:1px solid var(--gold);
+  border-radius:15px;
+  background:linear-gradient(145deg,#650d29,#350510);
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
 
-        .modal-content {
-            background: #20040a;
-            border: 2px solid var(--accent);
-            border-radius: 20px;
-            max-width: 500px;
-            width: 100%;
-            padding: 25px;
-            text-align: center;
-            position: relative;
-            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
-            animation: modalOpen 0.3s ease;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
+.day:not(.locked):hover {
+  transform:translateY(-6px) scale(1.03);
+  box-shadow:0 8px 25px #d4af3744;
+}
 
-        @keyframes modalOpen {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
+.day.locked {
+  opacity:.38;
+  filter:grayscale(1);
+  cursor:not-allowed;
+  background:#292329;
+  border-color:#777;
+}
 
-        .close-btn {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.8rem;
-            color: var(--accent);
-            cursor: pointer;
-            background: none;
-            border: none;
-        }
+.day .number {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  color:var(--gold);
+}
 
-        .modal-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            color: var(--accent);
-            margin-bottom: 15px;
-        }
+.day .label {
+  display:block;
+  margin-top:5px;
+  font-size:11px;
+  color:#e8d7bb;
+}
 
-        .modal-img {
-            width: 100%;
-            max-height: 300px;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 1px solid var(--accent);
-            margin-bottom: 15px;
-        }
+.day .gift { font-size:18px; }
 
-        .modal-text {
-            font-size: 1.05rem;
-            color: var(--text-light);
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
+.footer {
+  margin-top:30px;
+  color:#cdbb9e;
+  font-size:13px;
+  line-height:1.8;
+}
 
-        /* Botón de Modo Prueba */
-        .test-mode-btn {
-            margin-top: 30px;
-            background: transparent;
-            border: 1px dashed var(--accent);
-            color: var(--accent);
-            padding: 8px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: all 0.2s;
-        }
+button { font-family:inherit; }
 
-        .test-mode-btn:hover {
-            background: rgba(212, 175, 55, 0.1);
-        }
-    </style>
+.test-btn,.edit-btn {
+  margin-top:22px;
+  padding:10px 17px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#080104ed;
+  backdrop-filter:blur(9px);
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.modal.show { display:flex; }
+
+.modal-content {
+  width:100%;
+  max-width:520px;
+  max-height:92vh;
+  overflow-y:auto;
+  padding:25px;
+  text-align:center;
+  border:2px solid var(--gold);
+  border-radius:22px;
+  background:linear-gradient(145deg,#380610,#160207);
+  box-shadow:0 10px 45px #d4af3744;
+  animation:appear .35s ease;
+}
+
+@keyframes appear {
+  from { transform:scale(.8);opacity:0; }
+  to { transform:scale(1);opacity:1; }
+}
+
+.close {
+  display:block;
+  margin-left:auto;
+  border:0;
+  background:none;
+  color:var(--gold);
+  font-size:30px;
+  cursor:pointer;
+}
+
+.modal h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  font-size:26px;
+  margin:5px 0 18px;
+}
+
+.modal-text {
+  font-size:15px;
+  line-height:1.9;
+  white-space:pre-wrap;
+  margin:18px 0;
+}
+
+.photo-gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+
+.photo-gallery img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:12px;
+  border:1px solid var(--gold);
+}
+
+.photo-gallery img:only-child {
+  grid-column:1/-1;
+  height:auto;
+  max-height:340px;
+}
+
+.upload-area {
+  margin-top:20px;
+  padding:14px;
+  border:1px dashed var(--gold);
+  border-radius:12px;
+  color:#e8d7bb;
+  font-size:12px;
+}
+
+.upload-area input {
+  display:block;
+  width:100%;
+  margin-top:12px;
+}
+
+.upload-area button {
+  margin-top:12px;
+  background:#5c061c;
+  color:white;
+  border:1px solid var(--gold);
+  padding:9px 14px;
+  border-radius:8px;
+}
+
+.nav {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:15px;
+}
+
+.nav button {
+  padding:8px 15px;
+  border-radius:8px;
+  border:1px solid var(--gold);
+  background:#5c061c;
+  color:white;
+  cursor:pointer;
+}
+
+@media(max-width:480px) {
+  body { padding:8px; }
+  .container { padding:24px 13px; }
+  .grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:9px; }
+  .day { min-height:90px; }
+  .photo-gallery img { height:145px; }
+}
+</style>
 </head>
+
 <body>
 
-    <!-- Contenedor de Nieve -->
-    <div id="snow-container"></div>
+<div class="container">
 
-    <div class="container">
-        <header>
-            <h1>Calendario de Adviento 🎄✨</h1>
-            <p>Cuenta regresiva llena de amor para mi querida Lara</p>
-        </header>
+  <div class="decoration">🎄 ✨ 🎁 ✨ 🎄</div>
 
-        <div class="calendar-grid" id="calendarGrid">
-            <!-- Los días se generan dinámicamente -->
-        </div>
+  <h1>Calendario de Adviento</h1>
 
-        <button class="test-mode-btn" id="testModeBtn" onclick="toggleTestMode()">Modo Prueba: ON</button>
+  <p class="subtitle">
+    23 regalitos llenos de amor para mi querida Lara ❤️
+    <br>
+    Un día, un mensajito y un poquito más de amor para vos.
+  </p>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="progress-label" id="progressLabel"></div>
+
+  <div class="grid" id="calendar"></div>
+
+  <p class="footer">
+    Hecho con muchísimo amor para mi peque bella ❤️
+    <br>De alguien que te quiere muchísimo.
+  </p>
+
+  <button class="test-btn" onclick="toggleTest()">
+    🎁 Activar / desactivar modo prueba
+  </button>
+
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2 id="modalTitle"></h2>
+    <div class="photo-gallery" id="photoGallery"></div>
+    <div class="nav" id="photoNav" style="display:none">
+      <button onclick="changePhoto(-1)">❮</button>
+      <button onclick="changePhoto(1)">❯</button>
     </div>
+    <p class="modal-text" id="modalText"></p>
 
-    <!-- Modal -->
-    <div class="modal" id="dayModal">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeModal()">&times;</button>
-            <h2 class="modal-title" id="modalTitle">Título</h2>
-            <div id="modalMediaContainer"></div>
-            <p class="modal-text" id="modalText">Mensaje aquí...</p>
-        </div>
+    <div class="upload-area">
+      📸 Agregar fotos a este regalito
+      <input type="file" id="photoInput" accept="image/*" multiple>
+      <button onclick="uploadPhotos()">Agregar fotos</button>
+      <p id="uploadMessage"></p>
     </div>
+  </div>
+</div>
 
-    <script>
-        // Mensajes y fotos exactos para cada día
-        const calendarData = {
-            1: { title: "Día 1 — Mi peque bella 💖", text: "Hola, mi peque bella. ¿Sabés lo mucho que te Amooo? Espero que nunca te olvides de lo hermosa y especial que sos para mí. Sos mi niñita preciosa mi goldaaaaaaaa❤️", photo: "foto1.jpg" },
-            2: { title: "Día 2 — Mi princesa 💖", text: "Mi princesa hermosa, si pudiera regalarte algo todos los días, sería una razón nueva para sonreír. Porque tu sonrisa es de mis cosas favoritas. Y tu risa falsa miamorr JAJAJAJJA MI ENANA MI DUENDE", photo: "foto2.jpg" },
-            3: { title: "Día 3 — Mi osito bebé tierno 🧸", text: "Ay, mi osito bebé tierno, no sabés las ganas que tengo de llenarte de abrazos, besitos y mimitos. Sos una cosita demasiado hermosa.", photo: "foto3.jpg" },
-            4: { title: "Día 4 — Vale por abrazos 🫂", text: "VALE POR: todos los abrazos que quiera mi niña, sin límite y sin vencimiento. Se puede canjear en cualquier momento. ❤️",
+<script>
+
+// ========================================
+// PERSONALIZÁ LOS MENSAJES Y LAS FOTOS
+// ========================================
+
+const calendarData = {
+
+1: {
+ title:"Mi peque bella 💖",
+ text:"Hola, mi peque bella. ¿Sabés lo mucho que te Amooo? Espero que nunca te olvides de lo hermosa y especial que sos para mí. Sos mi niñita preciosa mi goldaaaaaaaa❤️",
+ photos:["fotos/dia1-1.jpg","fotos/dia1-2.jpg"]
+},
+
+2: {
+ title:"Mi princesa 💖",
+ text:"Mi princesa hermosa, si pudiera regalarte algo todos los días, sería una razón nueva para sonreír. Porque tu sonrisa es de mis cosas favoritas. Y tu risa falsa miamorr JAJAJAJJA MI ENANA MI DUENDE",
+ photos:["fotos/dia2-1.jpg","fotos/dia2-2.jpg"]
+},
+
+3: {
+ title:"Mi osito bebé tierno 🧸",
+ text:"Ay, mi osito bebé tierno, no sabés las ganas que tengo de llenarte de abrazos, besitos y mimitos. Sos una cosita demasiado hermosa.",
+ photos:["fotos/dia3-1.jpg"]
+},
+
+4: {
+ title:"Vale por abrazos 🫂",
+ text:"VALE POR: todos los abrazos que quiera mi niña, sin límite y sin vencimiento. Se puede canjear en cualquier momento. ❤️",
+ photos:[]
+},
+
+5: {
+ title:"Una sonrisa para vos ❤️",
+ text:"Quiero que hoy te acuerdes de lo linda que sos. No solamente por fuera, sino por esa manera tan tuya de hacer especiales mis días.",
+ photos:[]
+},
+
+6: {
+ title:"Mi galletita de jengibre 🍪",
+ text:"Mi galletita de jengibre, sos de esas personitas que hacen que hasta un día normal se convierta en algo hermoso. Te quiero muchísimo.",
+ photos:[]
+},
+
+7: {
+ title:"Un recuerdo nuestro 📸",
+ text:"Si pudiera volver a vivir alguno de nuestros momentos, elegiría muchos. Porque hasta las cosas más simples con vos terminan siendo especiales.",
+ photos:[]
+},
+
+8: {
+ title:"Besitos infinitos 💋",
+ text:"Hoy tenés un vale por besitos infinitos. No hay límite, no hay vencimiento y no se aceptan devoluciones JAJAJA. Te amo, peque.",
+ photos:[]
+},
+
+9: {
+ title:"Mi lugar favorito 🏡",
+ text:"No importa tanto dónde estemos. Cuando estoy con vos, cualquier lugar se siente un poquito más lindo.",
+ photos:[]
+},
+
+10: {
+ title:"Una razón para sonreír 🌷",
+ text:"Tu sonrisa es una de mis cosas favoritas en este mundo. Nunca dejes de sonreír, mi niña hermosa.",
+ photos:[]
+},
+
+11: {
+ title:"Mi cosita chiquita 🥹",
+ text:"A veces me quedo mirándote y pienso lo afortunado que soy de tener tantos recuerdos lindos con vos. Sos muy especial para mí.",
+ photos:[]
+},
+
+12: {
+ title:"Un abrazo calentito 🧸",
+ text:"Hoy te regalo un abrazo de esos que duran muchísimo, que hacen olvidar todo lo malo y que te hacen sentir querida.",
+ photos:[]
+},
+
+13: {
+ title:"Mi tulipán 🌷",
+ text:"Así como un tulipán hace más lindo un jardín, vos hacés más lindos mis días. Nunca dudes de lo mucho que valés.",
+ photos:[]
+},
+
+14: {
+ title:"Nuestro pequeño mundo ❤️",
+ text:"Me encantan nuestras risas, nuestras pavadas, nuestras conversaciones y hasta nuestras tonterías. Son esas pequeñas cosas las que guardo con cariño.",
+ photos:[]
+},
+
+15: {
+ title:"Un mensajito especial 💌",
+ text:"Si hoy tuviste un día difícil, quiero recordarte que sos hermosa, fuerte y capaz. Ojalá pudiera darte un abrazo ahora mismo.",
+ photos:[]
+},
+
+16: {
+ title:"Mi enana hermosa 🥰",
+ text:"Aunque seas mi enana y mi duendecito JAJAJA, para mí sos gigante en cariño y en todo lo lindo que aportás a mi vida.",
+ photos:[]
+},
+
+17: {
+ title:"Un momento para recordar ✨",
+ text:"Quiero seguir juntando recuerdos, fotos, risas y momentos que algún día podamos mirar y decir: ¿te acordás de esto?",
+ photos:[]
+},
+
+18: {
+ title:"Vale por mimitos ❤️",
+ text:"Este regalito vale por una sesión de mimos, caricias y abrazos. Canjeable cuando quieras, mi peque.",
+ photos:[]
+},
+
+19: {
+ title:"Mi persona especial 💗",
+ text:"No necesitás hacer nada extraordinario para ser especial. Me encanta tu forma de ser, tus ocurrencias y cada detalle tuyo.",
+ photos:[]
+},
+
+20: {
+ title:"Una promesa 🎄",
+ text:"Prometo seguir cuidando los recuerdos lindos que construimos y valorar cada momento que compartimos. Te quiero muchísimo.",
+ photos:[]
+},
+
+21: {
+ title:"Ya casi Navidad 🎅",
+ text:"Cada día que pasa estamos más cerca de Navidad, y yo quería regalarte algo distinto: un pedacito de todo el cariño que te tengo.",
+ photos:[]
+},
+
+22: {
+ title:"Mi regalo favorito 🎁",
+ text:"Entre todos los regalitos de este calendario, mi favorito siempre va a ser poder compartir momentos con vos. Sos una personita muy especial.",
+ photos:[]
+},
+
+23: {
+ title:"Feliz Navidad, mi amor 🎄❤️",
+ text:"Llegamos al último día, mi peque. Espero que cada mensajito te haya sacado una sonrisa. Quería hacerte algo especial para recordarte lo mucho que te quiero. Gracias por tantos momentos, tantas risas y tantos recuerdos. Feliz Navidad, mi galletita de jengibre. Te mando millones de besitos y abrazos. ❤️✨",
+ photos:["fotos/dia23-1.jpg","fotos/dia23-2.jpg"]
+}
+
+};
+
+// ========================================
+// FUNCIONAMIENTO DEL CALENDARIO
+// ========================================
+
+let testMode = false;
+let currentDay = null;
+let photoIndex = 0;
+let temporaryPhotos = {};
+
+function isUnlocked(day) {
+  if(testMode) return true;
+
+  const now = new Date();
+  const start = new Date(now.getFullYear(),11,1);
+  const today = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+
+  return now.getMonth() === 11 &&
+         day <= today.getDate();
+}
+
+function renderCalendar() {
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  let unlocked = 0;
+
+  for(let day=1;day<=23;day++) {
+    const open = isUnlocked(day);
+    if(open) unlocked++;
+
+    const card = document.createElement("button");
+    card.className = "day" + (open ? "" : " locked");
+
+    card.innerHTML = `
+      <span class="gift">${open ? "🎁" : "🔒"}</span>
+      <span class="number">${day}</span>
+      <span class="label">${open ? "Abrir regalo ❤️" : "Próximamente"}</span>
+    `;
+
+    if(open) card.onclick = () => openDay(day);
+
+    calendar.appendChild(card);
+  }
+
+  document.getElementById("progressBar").style.width =
+    (unlocked/23*100)+"%";
+
+  document.getElementById("progressLabel").textContent =
+    unlocked+" de 23 regalitos disponibles ❤️";
+}
+
+function openDay(day) {
+  if(!isUnlocked(day)) return;
+
+  currentDay = day;
+  photoIndex = 0;
+
+  const data = calendarData[day];
+
+  document.getElementById("modalTitle").textContent =
+    "Día "+day+" — "+data.title;
+
+  document.getElementById("modalText").textContent = data.text;
+
+  document.getElementById("modal").classList.add("show");
+
+  renderPhotos();
+}
+
+function getPhotos() {
+  const originals = calendarData[currentDay].photos || [];
+  const added = temporaryPhotos[currentDay] || [];
+  return [...originals,...added];
+}
+
+function renderPhotos() {
+  const photos = getPhotos();
+  const gallery = document.getElementById("photoGallery");
+  gallery.innerHTML = "";
+
+  photos.forEach((src,index) => {
+    if(index !== photoIndex) return;
+
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Recuerdo nuestro";
+
+    img.onerror = () => img.remove();
+
+    gallery.appendChild(img);
+  });
+
+  document.getElementById("photoNav").style.display =
+    photos.length > 1 ? "flex" : "none";
+}
+
+function changePhoto(direction) {
+  const photos = getPhotos();
+  if(!photos.length) return;
+
+  photoIndex = (photoIndex + direction + photos.length) % photos.length;
+  renderPhotos();
+}
+
+function uploadPhotos() {
+  const input = document.getElementById("photoInput");
+  const files = Array.from(input.files || []);
+
+  if(!files.length) {
+    document.getElementById("uploadMessage").textContent =
+      "Primero seleccioná alguna foto ❤️";
+    return;
+  }
+
+  temporaryPhotos[currentDay] ||= [];
+
+  files.forEach(file => {
+    if(!file.type.startsWith("image/")) return;
+    const url = URL.createObjectURL(file);
+    temporaryPhotos[currentDay].push(url);
+  });
+
+  photoIndex = 0;
+  renderPhotos();
+
+  document.getElementById("uploadMessage").textContent =
+    "¡Fotos agregadas! ❤️ Recordá que son temporales.";
+  input.value = "";
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+function toggleTest() {
+  testMode = !testMode;
+  renderCalendar();
+}
+
+document.getElementById("modal").addEventListener("click",e => {
+  if(e.target.id === "modal") closeModal();
+});
+
+// ========================================
+// NIEVE
+// ========================================
+
+function createSnow() {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = Math.random() > .5 ? "❄" : "✧";
+
+  snow.style.left = Math.random()*100+"vw";
+  snow.style.fontSize = (8+Math.random()*13)+"px";
+  snow.style.opacity = Math.random();
+  snow.style.animationDuration = (5+Math.random()*8)+"s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(),14000);
+}
+
+setInterval(createSnow,350);
+
+renderCalendar();
+
+</script>
+</body>
+</html>
