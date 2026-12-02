@@ -1,294 +1,3 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calendario para Lara 🎄❤️</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --gold:#d4af37;
-  --wine:#5c061c;
-  --cream:#fdfbf7;
-}
-
-* {box-sizing:border-box;margin:0;padding:0}
-
-body {
-  min-height:100vh;
-  padding:15px;
-  color:var(--cream);
-  font-family:'Plus Jakarta Sans',sans-serif;
-  background:radial-gradient(ellipse at top,#591426,#20050c 55%,#100207);
-  overflow-x:hidden;
-}
-
-.snow {
-  position:fixed;
-  top:-20px;
-  z-index:10;
-  pointer-events:none;
-  color:white;
-  animation:fall linear forwards;
-}
-
-@keyframes fall {
-  to {transform:translateY(110vh) translateX(35px);opacity:.1}
-}
-
-.container {
-  max-width:950px;
-  margin:25px auto;
-  padding:30px 20px;
-  text-align:center;
-  background:rgba(20,3,7,.85);
-  border:2px solid var(--gold);
-  border-radius:25px;
-  box-shadow:0 15px 50px #0009;
-}
-
-h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(2rem,6vw,3.2rem);
-  color:var(--gold);
-  margin-bottom:12px;
-}
-
-.subtitle {
-  color:#f3e9d2;
-  line-height:1.8;
-  margin-bottom:25px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:13px;
-  margin-top:25px;
-}
-
-.day {
-  min-height:105px;
-  padding:14px 5px;
-  border:1px solid var(--gold);
-  border-radius:15px;
-  background:linear-gradient(145deg,#650d29,#350510);
-  color:white;
-  cursor:pointer;
-  transition:.3s;
-}
-
-.day:not(.locked):hover {
-  transform:translateY(-5px);
-  box-shadow:0 8px 25px #d4af3744;
-}
-
-.day.locked {
-  opacity:.4;
-  filter:grayscale(1);
-  cursor:not-allowed;
-  background:#292329;
-  border-color:#777;
-}
-
-.number {
-  display:block;
-  font-family:'Playfair Display',serif;
-  font-size:30px;
-  color:var(--gold);
-}
-
-.label {
-  display:block;
-  font-size:11px;
-  margin-top:5px;
-  color:#e8d7bb;
-}
-
-.progress {
-  height:7px;
-  background:#49313a;
-  border-radius:20px;
-  overflow:hidden;
-  margin:20px 0 8px;
-}
-
-.progress-bar {
-  height:100%;
-  background:var(--gold);
-  transition:width .5s;
-}
-
-.progress-label {
-  font-size:12px;
-  color:#d8c5a0;
-}
-
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:#080104ed;
-  backdrop-filter:blur(9px);
-  align-items:center;
-  justify-content:center;
-  padding:12px;
-}
-
-.modal.show {display:flex}
-
-.modal-content {
-  width:100%;
-  max-width:560px;
-  max-height:94vh;
-  overflow-y:auto;
-  padding:24px;
-  text-align:center;
-  border:2px solid var(--gold);
-  border-radius:22px;
-  background:linear-gradient(145deg,#380610,#160207);
-  box-shadow:0 10px 45px #d4af3744;
-  animation:appear .35s ease;
-}
-
-@keyframes appear {
-  from {transform:scale(.8);opacity:0}
-  to {transform:scale(1);opacity:1}
-}
-
-.close {
-  display:block;
-  margin-left:auto;
-  border:0;
-  background:none;
-  color:var(--gold);
-  font-size:32px;
-  cursor:pointer;
-}
-
-.modal h2 {
-  font-family:'Playfair Display',serif;
-  color:var(--gold);
-  font-size:25px;
-  margin:5px 0 20px;
-}
-
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  margin-bottom:20px;
-}
-
-.gallery img {
-  width:100%;
-  height:220px;
-  object-fit:cover;
-  border-radius:13px;
-  border:1px solid var(--gold);
-  animation:appear .4s ease;
-}
-
-.gallery img:only-child {
-  grid-column:1/-1;
-  height:auto;
-  max-height:380px;
-}
-
-.modal-text {
-  font-size:15px;
-  line-height:1.9;
-  white-space:pre-wrap;
-  color:var(--cream);
-  margin:18px 0;
-}
-
-.signature {
-  color:var(--gold);
-  font-family:'Playfair Display',serif;
-  font-size:18px;
-  margin-top:18px;
-}
-
-.test-btn {
-  margin-top:25px;
-  padding:11px 18px;
-  border:1px dashed var(--gold);
-  background:transparent;
-  color:var(--gold);
-  border-radius:10px;
-  cursor:pointer;
-}
-
-.footer {
-  margin-top:30px;
-  color:#d8c5a0;
-  font-size:13px;
-  line-height:1.8;
-}
-
-@media(max-width:480px) {
-  .container {padding:24px 12px}
-  .grid {gap:8px}
-  .day {min-height:88px}
-  .number {font-size:26px}
-  .gallery img {height:165px}
-  .modal-content {padding:18px}
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-  <div style="font-size:30px;margin-bottom:15px">🎄 ✨ 🎁 ✨ 🎄</div>
-
-  <h1>Calendario de Adviento</h1>
-
-  <p class="subtitle">
-    24 regalitos llenos de amor para mi querida Lara ❤️
-    <br>
-    Un día, un mensajito y un poquito más de amor para vos.
-  </p>
-
-  <div class="progress">
-    <div class="progress-bar" id="progressBar" style="width:0%"></div>
-  </div>
-
-  <div class="progress-label" id="progressLabel"></div>
-
-  <div class="grid" id="calendar"></div>
-
-  <p class="footer">
-    Hecho con muchísimo amor para mi peque bella ❤️
-    <br>De tu goldito 🫶🏻
-  </p>
-
-  <button class="test-btn" onclick="toggleTest()">
-    🎁 Activar / desactivar modo prueba
-  </button>
-
-</div>
-
-<div class="modal" id="modal">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal()">×</button>
-    <h2 id="modalTitle"></h2>
-    <div class="gallery" id="gallery"></div>
-    <p class="modal-text" id="modalText"></p>
-    <div class="signature" id="signature"></div>
-  </div>
-</div>
-
-<script>
-
-// ========================================
-// TUS FRASES Y FOTOS
-// ========================================
 
 const calendarData = {
 
@@ -301,154 +10,133 @@ const calendarData = {
 2: {
  title:"Mi princesa 💖",
  text:"Mi princesa hermosa, si pudiera regalarte algo todos los días, sería una razón nueva para sonreír. Porque tu sonrisa es de mis cosas favoritas. Y tu risa falsa miamorr JAJAJAJJA MI ENANA MI DUENDE",
- photos:["foto2.jpg"]
+ photos:["Foto2.jpg"]
 },
 
 3: {
  title:"Mi osito bebé tierno 🧸",
  text:"Ay, mi osito bebé tierno, no sabés las ganas que tengo de llenarte de abrazos, besitos y mimitos. Sos una cosita demasiado hermosa.",
- photos:["foto3.jpg"]
+ photos:["Foto3.jpg"]
 },
 
 4: {
  title:"Vale por abrazos 🫂",
  text:"VALE POR: todos los abrazos que quiera mi niña, sin límite y sin vencimiento. Se puede canjear en cualquier momento. ❤️",
- photos:["foto4.jpg"]
+ photos:["Foto4.jpg"]
 },
 
 5: {
- title:"Día 5 ❤️",
- text:"[Mi tulipán
-Mi tulipancito hermoso, así como las flores alegran un jardín, vos alegrás mis días. Nunca dejes de ser esa personita tan linda]",
- photos:["foto5.jpg"]
+ title:"Mi tulipán 🌷",
+ text:"Mi tulipancito hermoso, así como las flores alegran un jardín, vos alegrás mis días. Nunca dejes de ser esa personita tan linda.",
+ photos:["Foto5.jpg"]
 },
 
 6: {
- title:"Día 6 ❤️",
- text:"[Mi gorgojo
-Mi gorgojito precioso, no sé cómo explicarte que hasta tus pequeñas mañas me parecen lindas. Sos mi gorgojo favorito.]",
- photos:["foto6.jpg"]
+ title:"Mi gorgojo ❤️",
+ text:"Mi gorgojito precioso, no sé cómo explicarte que hasta tus pequeñas mañas me parecen lindas. Sos mi gorgojo favorito.",
+ photos:["Foto6.jpg"]
 },
 
 7: {
- title:"Día 7 ❤️",
- text:"[Un montón de besitos
-Mi peque, hoy tenés un vale especial por infinitos besitos. En la frente, en los cachetitos y en esa naricita hermosa tuya. Y también morder esa nariz]",
- photos:["foto7.jpg"]
+ title:"Un montón de besitos 💋",
+ text:"Mi peque, hoy tenés un vale especial por infinitos besitos. En la frente, en los cachetitos y en esa naricita hermosa tuya. Y también morder esa nariz",
+ photos:["Foto7.jpg"]
 },
 
 8: {
- title:"Día 8 ❤️",
- text:"[Mi niña bonita
-Quiero que siempre te veas con los mismos ojitos con los que te veo yo. Porque para mí sos una niña preciosa, por dentro y por fuera.]",
- photos:["foto8.jpg"]
+ title:"Mi niña bonita 💖",
+ text:"Quiero que siempre te veas con los mismos ojitos con los que te veo yo. Porque para mí sos una niña preciosa, por dentro y por fuera.",
+ photos:["Foto8.jpg"]
 },
 
 9: {
- title:"Día 9 ❤️",
- text:"[Para cuando me extrañes
-Mi amor, si hoy me extrañás, imaginá que te estoy abrazando fuerte y diciéndote al oído cuánto te quiero, mi peque bella]",
- photos:["foto9.jpg"]
+ title:"Para cuando me extrañes ❤️",
+ text:"Mi amor, si hoy me extrañás, imaginá que te estoy abrazando fuerte y diciéndote al oído cuánto te quiero, mi peque bella.",
+ photos:["Foto9.jpg"]
 },
 
 10: {
- title:"Día 10 ❤️",
- text:"[Mi princesa consentida
-Hoy quiero recordarte que merecés muchos mimos, mucho amor y que te traten con toda la ternura del mundo.
-]",
- photos:["foto10.jpg"]
+ title:"Mi princesa consentida 👑",
+ text:"Hoy quiero recordarte que merecés muchos mimos, mucho amor y que te traten con toda la ternura del mundo.",
+ photos:["Foto10.jpg"]
 },
 
 11: {
- title:"Día 11 ❤️",
- text:"[Una cosita que amo
-¿Sabés qué amo? Cuando te reís, cuando me mirás y cuando me hablás con esa vocecita tuya. Ay, mi niña, me tenés enamoradito.]",
- photos:["foto11.jpg"]
+ title:"Una cosita que amo ❤️",
+ text:"¿Sabés qué amo? Cuando te reís, cuando me mirás y cuando me hablás con esa vocecita tuya. Ay, mi niña, me tenés enamoradito.",
+ photos:["Foto11.jpg"]
 },
 
 12: {
- title:"Día 12 ❤️",
- text:"[ale por mimitos
-VALE POR: una tarde de abrazos, caricias en el pelito y muchos mimos para mi osito bebé tierno. 🧸]",
- photos:["foto12.jpg"]
+ title:"Vale por mimitos 🧸",
+ text:"VALE POR: una tarde de abrazos, caricias en el pelito y muchos mimos para mi osito bebé tierno. 🧸",
+ photos:["Foto12.jpg"]
 },
 
 13: {
- title:"Día 13 ❤️",
- text:"[Mi galletita de jengibre
-Mi galletita de jengibre, si tuviera que elegir mil veces a alguien para compartir mis días, mil veces volvería a elegirte a vos.]",
- photos:["foto13.jpg"]
+ title:"Mi galletita de jengibre 🫚",
+ text:"Mi galletita de jengibre, si tuviera que elegir mil veces a alguien para compartir mis días, mil veces volvería a elegirte a vos.",
+ photos:["Foto13.jpg"]
 },
 
 14: {
- title:"Día 14 ❤️",
- text:"[Mi cosita chiquita
-Sos mi cosita chiquita, mi niña hermosa, esa personita a la que quiero cuidar, hacer reír y recordarle lo mucho que vale.]",
- photos:["foto14.jpg"]
+ title:"Mi cosita chiquita ❤️",
+ text:"Sos mi cosita chiquita, mi niña hermosa, esa personita a la que quiero cuidar, hacer reír y recordarle lo mucho que vale.",
+ photos:["Foto14.jpg"]
 },
 
 15: {
- title:"Día 15 ❤️",
- text:"[Mi tulipán favorito
-Ojalá pudiera verte con mis ojos por un ratito, así entenderías por qué me parecés tan hermosa, mi tulipán.]",
- photos:["foto15.jpg"]
+ title:"Mi tulipán favorito 🌷",
+ text:"Ojalá pudiera verte con mis ojos por un ratito, así entenderías por qué me parecés tan hermosa, mi tulipán.",
+ photos:["Foto15.jpg"]
 },
 
 16: {
- title:"Día 16 ❤️",
- text:"[Un secreto
-Te voy a contar un secreto, mi larita bb: a veces me quedo mirando nuestras fotos y sonrío como un tonto JAJAJAJJA, así de enamorado me tenesss]",
- photos:["foto16.jpg"]
+ title:"Un secreto 🤫",
+ text:"Te voy a contar un secreto, mi larita bb: a veces me quedo mirando nuestras fotos y sonrío como un tonto JAJAJAJJA, así de enamorado me tenesss",
+ photos:["Foto16.jpg"]
 },
 
 17: {
- title:"Día 17 ❤️",
- text:"[Vale por una cita
-VALE POR: una caminata juntitos, agarraditos de la mano, hablando de cualquier cosita y disfrutando de estar juntos.]",
- photos:["foto17.jpg"]
+ title:"Vale por una cita ❤️",
+ text:"VALE POR: una caminata juntitos, agarraditos de la mano, hablando de cualquier cosita y disfrutando de estar juntos.",
+ photos:["Foto17.jpg"]
 },
 
 18: {
- title:"Día 18 ❤️",
- text:"[Mi CAROCITO
-Carocito mío, si supieras lo mucho que me gusta molestarte, hacerte reír y llenarte de apodos raros.
-]",
- photos:["foto18.jpg"]
+ title:"Mi CAROCITO ❤️",
+ text:"Carocito mío, si supieras lo mucho que me gusta molestarte, hacerte reír y llenarte de apodos raros.",
+ photos:["Foto18.jpg"]
 },
 
 19: {
- title:"Día 19 ❤️",
- text:"[Mi niña de ojos bonitos
-No importa si tenés un día hermoso o uno horrible, para mí siempre vas a ser mi niña preciosa.]",
- photos:["foto19.jpg"]
+ title:"Mi niña de ojos bonitos 🥰",
+ text:"No importa si tenés un día hermoso o uno horrible, para mí siempre vas a ser mi niña preciosa.",
+ photos:["Foto19.jpg"]
 },
 
 20: {
- title:"Día 20 ❤️",
- text:"[DE PERRITO
-Mi peque bella, asi te gusta que te de miamor, quiero tenerte y hacerte mia todos los dias del año, Vale por unos forros chi?? JAJAJJA Q GUASOO]",
- photos:["foto20.jpg"]
+ title:"DE PERRITO 🐶",
+ text:"Mi peque bella, asi te gusta que te de miamor, quiero tenerte y hacerte mia todos los dias del año, Vale por unos forros chi?? JAJAJJA Q GUASOO",
+ photos:["Foto20.jpg"]
 },
 
 21: {
- title:"Día 21 ❤️",
- text:"[Mi osito bebé
-Quiero que hoy te acuerdes de que sos muy querida, mi osito bebé tierno. Ojalá nunca te falten motivos para sonreír.]",
- photos:["foto21.jpg"]
+ title:"Mi osito bebé 🧸",
+ text:"Quiero que hoy te acuerdes de que sos muy querida, mi osito bebé tierno. Ojalá nunca te falten motivos para sonreír.",
+ photos:["Foto21.jpg"]
 },
 
 22: {
- title:"Día 22 ❤️",
- text:"[Gracias, mi princesa
-Gracias por dejarme conocer tu manera de ser, tus ocurrencias, tus enojitos, tus risas y cada una de esas cositas que te hacen ser vos.]",
- photos:["foto22.jpg"]
+ title:"Gracias, mi princesa ❤️",
+ text:"Gracias por dejarme conocer tu manera de ser, tus ocurrencias, tus enojitos, tus risas y cada una de esas cositas que te hacen ser vos.",
+ photos:["Foto22.jpg"]
 },
 
 23: {
- title:"Día 23 ❤️",
- text:"[Mi regalo más bonito
-Entre todas las cosas lindas que podría pedir, una de las que más agradezco es haberte conocido, mi tulipán hermoso.]",
- photos:["foto23.jpg"]
+ title:"Mi regalo más bonito 🎁",
+ text:"Entre todas las cosas lindas que podría pedir, una de las que más agradezco es haberte conocido, mi tulipán hermoso.",
+ photos:["Foto23.jpg"]
 },
 
 24: {
@@ -471,125 +159,3 @@ Feliz Navidad, mi amor. Te Amoo muchísimo. ❤️`,
 }
 
 };
-
-// ========================================
-// FUNCIONAMIENTO
-// ========================================
-
-let testMode = false;
-
-function isUnlocked(day) {
-  if(testMode) return true;
-
-  const now = new Date();
-
-  return now.getMonth() === 11 &&
-         day <= now.getDate();
-}
-
-function renderCalendar() {
-  const calendar = document.getElementById("calendar");
-  calendar.innerHTML = "";
-
-  let unlocked = 0;
-
-  for(let day=1;day<=24;day++) {
-    const open = isUnlocked(day);
-
-    if(open) unlocked++;
-
-    const card = document.createElement("button");
-    card.className = "day" + (open ? "" : " locked");
-
-    card.innerHTML = `
-      <span>${open ? "🎁" : "🔒"}</span>
-      <span class="number">${day}</span>
-      <span class="label">${open ? "Abrir regalo ❤️" : "Próximamente"}</span>
-    `;
-
-    if(open) {
-      card.onclick = () => openDay(day);
-    }
-
-    calendar.appendChild(card);
-  }
-
-  document.getElementById("progressBar").style.width =
-    (unlocked/24*100)+"%";
-
-  document.getElementById("progressLabel").textContent =
-    unlocked+" de 24 regalitos disponibles ❤️";
-}
-
-function openDay(day) {
-  if(!isUnlocked(day)) return;
-
-  const data = calendarData[day];
-
-  document.getElementById("modalTitle").textContent =
-    "Día "+day+" — "+data.title;
-
-  document.getElementById("modalText").textContent =
-    data.text;
-
-  document.getElementById("signature").textContent =
-    data.signature || "";
-
-  const gallery = document.getElementById("gallery");
-  gallery.innerHTML = "";
-
-  data.photos.forEach(photo => {
-    const img = document.createElement("img");
-    img.src = photo;
-    img.alt = "Recuerdo nuestro";
-
-    img.onerror = () => {
-      img.alt = "No se encontró "+photo;
-      img.style.display = "none";
-    };
-
-    gallery.appendChild(img);
-  });
-
-  document.getElementById("modal").classList.add("show");
-}
-
-function closeModal() {
-  document.getElementById("modal").classList.remove("show");
-}
-
-document.getElementById("modal").addEventListener("click",e => {
-  if(e.target.id==="modal") closeModal();
-});
-
-function toggleTest() {
-  testMode = !testMode;
-  renderCalendar();
-}
-
-// ========================================
-// NIEVE
-// ========================================
-
-function createSnow() {
-  const snow = document.createElement("div");
-
-  snow.className = "snow";
-  snow.textContent = Math.random() > .5 ? "❄️" : "✧";
-  snow.style.left = Math.random()*100+"vw";
-  snow.style.fontSize = (9+Math.random()*12)+"px";
-  snow.style.opacity = Math.random();
-  snow.style.animationDuration = (5+Math.random()*8)+"s";
-
-  document.body.appendChild(snow);
-
-  setTimeout(() => snow.remove(),14000);
-}
-
-setInterval(createSnow,350);
-
-renderCalendar();
-
-</script>
-</body>
-</html>
