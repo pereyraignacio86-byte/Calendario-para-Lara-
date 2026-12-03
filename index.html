@@ -213,16 +213,6 @@ h1 {
   margin-top:18px;
 }
 
-.test-btn {
-  margin-top:25px;
-  padding:11px 18px;
-  border:1px dashed var(--gold);
-  background:transparent;
-  color:var(--gold);
-  border-radius:10px;
-  cursor:pointer;
-}
-
 .footer {
   margin-top:30px;
   color:#d8c5a0;
@@ -270,10 +260,6 @@ h1 {
     <br>
     De tu goldito 🫶🏻
   </p>
-
-  <button class="test-btn" onclick="toggleTest()">
-    🎁 Activar / desactivar modo prueba
-  </button>
 
 </div>
 
@@ -458,14 +444,10 @@ Feliz Navidad, mi amor. Te Amoo muchísimo. ❤️`,
 };
 
 // ========================================
-// DESBLOQUEO DE LOS REGALOS
+// DESBLOQUEO AUTOMÁTICO POR FECHA
 // ========================================
 
-let testMode = false;
-
 function isUnlocked(day) {
-  if(testMode) return false;
-
   const now = new Date();
 
   return now.getMonth() === 11 &&
@@ -572,15 +554,6 @@ document.getElementById("modal").addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if(e.key === "Escape") closeModal();
 });
-
-// ========================================
-// MODO DE PRUEBA
-// ========================================
-
-function toggleTest() {
-  testMode = !testMode;
-  renderCalendar();
-}
 
 // ========================================
 // NIEVE ANIMADA
